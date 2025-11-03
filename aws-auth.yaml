@@ -1,0 +1,19 @@
+apiVersion: v1
+data:
+  mapRoles: |
+    - rolearn: arn:aws:iam::366137855364:role/eksctl-demo-RABC-nodegroup-RABC-no-NodeInstanceRole-PWw8cDNrKJ4m
+      username: system:node:{{EC2PrivateDNSName}}
+      groups:
+        - system:bootstrappers
+        - system:nodes
+    - rolearn: arn:aws:iam::366137855364:role/TeamA-EKS-Role
+      username: suresh
+      groups:
+        - system:masters
+kind: ConfigMap
+metadata:
+  name: aws-auth
+  namespace: kube-system
+  creationTimestamp: "2025-11-03T14:56:44Z"
+  resourceVersion: "1191"
+  uid: 0393041b-0b17-431d-8709-e695e42f6085
